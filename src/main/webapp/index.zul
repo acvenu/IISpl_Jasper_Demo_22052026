@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?page title="Jasper Demo — Cheque Report"?>
+
+<!-- MVC: apply controller using SelectorComposer -->
+<zk>
+<window title="Cheque Report Generator"
+        border="normal"
+        width="600px"
+        style="margin: 60px auto; font-family: IBM Plex Sans, sans-serif;"
+        apply="com.iispl.controller.ReportController">
+
+    <!-- Page Header -->
+    <div style="background:#1E4D9B; padding:16px 20px;
+                border-radius:8px 8px 0 0; margin-bottom:24px;">
+        <label value="🏦 IISpl — Cheque Report Generator"
+               style="color:white; font-size:18px;
+                      font-weight:bold;"/>
+    </div>
+
+    <!-- Form Section -->
+    <div style="padding: 0 20px;">
+
+        <!-- Account Number Input -->
+        <div style="margin-bottom:20px;">
+            <label value="Account Number"
+                   style="display:block; font-size:12px;
+                          font-weight:bold; color:#475569;
+                          margin-bottom:8px;
+                          text-transform:uppercase;
+                          letter-spacing:0.5px;"/>
+
+            <textbox id="txtAccountNumber"
+                     placeholder="Enter Account Number (e.g. ACC001)"
+                     width="100%"
+                     style="padding:10px 14px;
+                            border:1.5px solid #CBD5E1;
+                            border-radius:7px;
+                            font-size:14px;"/>
+        </div>
+
+        <!-- Hint text -->
+        <div style="margin-bottom:20px;">
+            <label value="💡 Sample accounts: ACC001, ACC002, ACC003"
+                   style="font-size:12px; color:#94A3B8;"/>
+        </div>
+
+        <!-- Buttons -->
+        <div style="display:flex; gap:12px; margin-bottom:20px;">
+
+            <button id="btnGenerate"
+                    label="📄 Generate Report"
+                    style="background:#1E4D9B; color:white;
+                           padding:10px 20px;
+                           border:none; border-radius:7px;
+                           font-size:14px; font-weight:600;
+                           cursor:pointer;"/>
+
+            <button id="btnClear"
+                    label="✖ Clear"
+                    style="background:#F1F5F9; color:#475569;
+                           padding:10px 20px;
+                           border:1px solid #CBD5E1;
+                           border-radius:7px;
+                           font-size:14px;
+                           cursor:pointer;"/>
+        </div>
+
+        <!-- Message Label -->
+        <div style="margin-bottom:20px; min-height:24px;">
+            <label id="lblMessage"
+                   value=""
+                   style="font-size:13px; font-weight:500;"/>
+        </div>
+
+        <!-- Info Card -->
+        <div style="background:#EFF6FF;
+                    border:1px solid #BFDBFE;
+                    border-left: 4px solid #2563C8;
+                    border-radius:8px;
+                    padding:14px 16px;">
+            <label value="ℹ How it works:"
+                   style="font-size:12px; font-weight:bold;
+                          color:#1E4D9B; display:block;
+                          margin-bottom:6px;"/>
+            <label value="1. Enter the account number in the box above."
+                   style="font-size:12px; color:#475569;
+                          display:block; margin-bottom:4px;"/>
+            <label value="2. Click Generate Report button."
+                   style="font-size:12px; color:#475569;
+                          display:block; margin-bottom:4px;"/>
+            <label value="3. PDF will download with all cheque details."
+                   style="font-size:12px; color:#475569;
+                          display:block;"/>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div style="background:#F8FAFC;
+                border-top:1px solid #E2E8F0;
+                padding:12px 20px;
+                margin-top:24px;
+                border-radius:0 0 8px 8px;
+                text-align:center;">
+        <label value="© 2026 IISpl — Jasper Reports Demo"
+               style="font-size:11px; color:#94A3B8;"/>
+    </div>
+
+</window>
+</zk>

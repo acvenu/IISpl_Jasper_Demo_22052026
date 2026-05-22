@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+              http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="cheque_report"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="535"
+              leftMargin="30"
+              rightMargin="30"
+              topMargin="30"
+              bottomMargin="30">
+
+    <!--
+        PARAMETERS — values passed from Java code to this template
+        Like variables sent from ChequeReportGenerator.java
+    -->
+    <parameter name="ACCOUNT_NUMBER"  class="java.lang.String"/>
+    <parameter name="ACCOUNT_HOLDER"  class="java.lang.String"/>
+    <parameter name="BRANCH_NAME"     class="java.lang.String"/>
+    <parameter name="ACCOUNT_TYPE"    class="java.lang.String"/>
+    <parameter name="REPORT_DATE"     class="java.lang.String"/>
+
+    <!--
+        FIELDS — columns from your ChequeDTO that Jasper will read
+        field name must EXACTLY match getter method name in ChequeDTO
+        Example: field "chequeNumber" → calls getChequeNumber()
+    -->
+    <field name="chequeNumber"  class="java.lang.String"/>
+    <field name="chequeDate"    class="java.time.LocalDate"/>
+    <field name="amount"        class="java.math.BigDecimal"/>
+    <field name="payeeName"     class="java.lang.String"/>
+    <field name="status"        class="java.lang.String"/>
+
+    <!--
+        TITLE BAND — appears once at top of first page
+        This is the report header section
+    -->
+    <title>
+        <band height="120">
+
+            <!-- Blue background header bar -->
+            <rectangle>
+                <reportElement x="0" y="0" width="535" height="50"
+                               backcolor="#1E4D9B" forecolor="#1E4D9B"/>
+                <graphicElement>
+                    <pen lineWidth="0.0"/>
+                </graphicElement>
+            </rectangle>
+
+            <!-- Report Title -->
+            <staticText>
+                <reportElement x="0" y="8" width="535" height="30"
+                               forecolor="#FFFFFF"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="16" isBold="true"/>
+                </textElement>
+                <text><![CDATA[CHEQUE DETAILS REPORT]]></text>
+            </staticText>
+
+            <!-- Account Number label -->
+            <staticText>
+                <reportElement x="0" y="60" width="130" height="18"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Account Number :]]></text>
+            </staticText>
+
+            <!-- Account Number value from parameter -->
+            <textField>
+                <reportElement x="130" y="60" width="200" height="18"/>
+                <textElement>
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression>
+                    <![CDATA[$P{ACCOUNT_NUMBER}]]>
+                </textFieldExpression>
+            </textField>
+
+            <!-- Account Holder label -->
+            <staticText>
+                <reportElement x="0" y="80" width="130" height="18"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Account Holder :]]></text>
+            </staticText>
+
+            <!-- Account Holder value -->
+            <textField>
+                <reportElement x="130" y="80" width="200" height="18"/>
+                <textElement>
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression>
+                    <![CDATA[$P{ACCOUNT_HOLDER}]]>
+                </textFieldExpression>
+            </textField>
+
+            <!-- Branch Name label -->
+            <staticText>
+                <reportElement x="300" y="60" width="100" height="18"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Branch :]]></text>
+            </staticText>
+
+            <!-- Branch Name value -->
+            <textField>
+                <reportElement x="400" y="60" width="135" height="18"/>
+                <textElement>
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression>
+                    <![CDATA[$P{BRANCH_NAME}]]>
+                </textFieldExpression>
+            </textField>
+
+            <!-- Account Type label -->
+            <staticText>
+                <reportElement x="300" y="80" width="100" height="18"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Account Type :]]></text>
+            </staticText>
+
+            <!-- Account Type value -->
+            <textField>
+                <reportElement x="400" y="80" width="135" height="18"/>
+                <textElement>
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression>
+                    <![CDATA[$P{ACCOUNT_TYPE}]]>
+                </textFieldExpression>
+            </textField>
+
+            <!-- Report Date label -->
+            <staticText>
+                <reportElement x="0" y="100" width="100" height="18"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Report Date :]]></text>
+            </staticText>
+
+            <!-- Report Date value -->
+            <textField>
+                <reportElement x="100" y="100" width="200" height="18"/>
+                <textElement>
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression>
+                    <![CDATA[$P{REPORT_DATE}]]>
+                </textFieldExpression>
+            </textField>
+
+        </band>
+    </title>
+
+    <!--
+        COLUMN HEADER BAND — table column headings
+        Appears at top of every page
+    -->
+    <columnHeader>
+        <band height="30">
+
+            <!-- Header background -->
+            <rectangle>
+                <reportElement x="0" y="0" width="535" height="30"
+                               backcolor="#2563C8" forecolor="#2563C8"/>
+                <graphicElement>
+                    <pen lineWidth="0.0"/>
+                </graphicElement>
+            </rectangle>
+
+            <!-- Column 1 heading — Cheque No -->
+            <staticText>
+                <reportElement x="0" y="0" width="110" height="30"
+                               forecolor="#FFFFFF"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Cheque No.]]></text>
+            </staticText>
+
+            <!-- Column 2 heading — Date -->
+            <staticText>
+                <reportElement x="110" y="0" width="100" height="30"
+                               forecolor="#FFFFFF"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Cheque Date]]></text>
+            </staticText>
+
+            <!-- Column 3 heading — Payee -->
+            <staticText>
+                <reportElement x="210" y="0" width="145" height="30"
+                               forecolor="#FFFFFF"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Payee Name]]></text>
+            </staticText>
+
+            <!-- Column 4 heading — Amount -->
+            <staticText>
+                <reportElement x="355" y="0" width="100" height="30"
+                               forecolor="#FFFFFF"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Amount (Rs.)]]></text>
+            </staticText>
+
+            <!-- Column 5 heading — Status -->
+            <staticText>
+                <reportElement x="455" y="0" width="80" height="30"
+                               forecolor="#FFFFFF"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Status]]></text>
+            </staticText>
+
+        </band>
+    </columnHeader>
+
+    <!--
+        DETAIL BAND — repeats for every row of data
+        One row per ChequeDTO in your list
+    -->
+    <detail>
+        <band height="25">
+
+            <!-- Row border line -->
+            <line>
+                <reportElement x="0" y="24" width="535" height="1"
+                               forecolor="#E2E8F0"/>
+            </line>
+
+            <!-- Column 1 — Cheque Number -->
+            <textField>
+                <reportElement x="0" y="4" width="110" height="18"/>
+                <textElement textAlignment="Center">
+                    <font size="9" isItalic="true"/>
+                </textElement>
+                <textFieldExpression>
+                    <![CDATA[$F{chequeNumber}]]>
+                </textFieldExpression>
+            </textField>
+
+            <!-- Column 2 — Cheque Date -->
+            <textField>
+                <reportElement x="110" y="4" width="100" height="18"/>
+                <textElement textAlignment="Center">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression>
+                    <![CDATA[$F{chequeDate}.toString()]]>
+                </textFieldExpression>
+            </textField>
+
+            <!-- Column 3 — Payee Name -->
+            <textField>
+                <reportElement x="210" y="4" width="145" height="18"/>
+                <textElement textAlignment="Left">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression>
+                    <![CDATA[$F{payeeName}]]>
+                </textFieldExpression>
+            </textField>
+
+            <!-- Column 4 — Amount -->
+            <textField pattern="#,##0.00">
+                <reportElement x="355" y="4" width="100" height="18"/>
+                <textElement textAlignment="Right">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression>
+                    <![CDATA[$F{amount}]]>
+                </textFieldExpression>
+            </textField>
+
+            <!-- Column 5 — Status -->
+            <textField>
+                <reportElement x="455" y="4" width="80" height="18"/>
+                <textElement textAlignment="Center">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression>
+                    <![CDATA[$F{status}]]>
+                </textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+    <!--
+        PAGE FOOTER BAND — appears at bottom of every page
+        Shows page number
+    -->
+    <pageFooter>
+        <band height="25">
+
+            <line>
+                <reportElement x="0" y="0" width="535" height="1"
+                               forecolor="#CBD5E1"/>
+            </line>
+
+            <!-- Page number -->
+            <textField>
+                <reportElement x="0" y="5" width="535" height="18"
+                               forecolor="#64748B"/>
+                <textElement textAlignment="Center">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression>
+                    <![CDATA["Page " + $V{PAGE_NUMBER}]]>
+                </textFieldExpression>
+            </textField>
+
+        </band>
+    </pageFooter>
+
+    <!--
+        SUMMARY BAND — appears once at end of report
+        Shows total count of cheques
+    -->
+    <summary>
+        <band height="35">
+
+            <rectangle>
+                <reportElement x="0" y="5" width="535" height="25"
+                               backcolor="#EFF6FF" forecolor="#EFF6FF"/>
+                <graphicElement>
+                    <pen lineWidth="0.5" lineColor="#BFDBFE"/>
+                </graphicElement>
+            </rectangle>
+
+            <staticText>
+                <reportElement x="10" y="10" width="150" height="16"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Total Cheques :]]></text>
+            </staticText>
+
+            <!-- Total count of records -->
+            <textField>
+                <reportElement x="160" y="10" width="80" height="16"/>
+                <textElement>
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <textFieldExpression>
+                    <![CDATA[$V{REPORT_COUNT}]]>
+                </textFieldExpression>
+            </textField>
+
+        </band>
+    </summary>
+
+</jasperReport>
